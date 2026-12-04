@@ -1,12 +1,9 @@
+-- Grounded in bifrost (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def bifrostUnitCostWei : Nat := 100000
+def bifrostMaxCap : Nat := 10000
+def bifrostDecimals : Nat := 18
+inductive BifrostErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
